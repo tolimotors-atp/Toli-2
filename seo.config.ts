@@ -17,7 +17,9 @@ export const adsTxt = (id: string) => `google.com, ${id.replace('ca-', '')}, DIR
 `;
 export const adsenseMeta = (id?: string) => id ? `<meta name="google-adsense-account" content="${id}">` : '';
 
-export const pages = {
+import { infoPages } from './src/lib/info-pages';
+
+const corePages = {
   '/': {
     label: 'Home',
     heading: 'Multi-brand car workshop in Anantapur',
@@ -50,6 +52,11 @@ export const pages = {
   },
 } as const;
 
+export const pages: Record<string, { label: string; heading: string; title: string; description: string }> = {
+  ...corePages,
+  ...infoPages,
+};
+
 const notFound = {
   label: 'Page not found',
   heading: 'Page not found',
@@ -57,7 +64,7 @@ const notFound = {
   description: 'Find your way back to Toli Motors, browse workshop services or start a service request.',
 };
 
-export type PagePath = keyof typeof pages;
+export type PagePath = string;
 export function pagePath(path: string): PagePath | undefined {
   const normalized = path.replace(/\/$/, '') || '/';
   return Object.prototype.hasOwnProperty.call(pages, normalized) ? normalized as PagePath : undefined;

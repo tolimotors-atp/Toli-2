@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Plugin, ResolvedConfig } from 'vite';
+import { infoPages } from '../src/lib/info-pages';
 import { adsenseMeta, adsTxt, escapeHtml, pageHref, pageInfo, pageMetadata, pagePath, pages, type PagePath } from '../seo.config';
 
 export function sitePages(site?: string, adsenseId?: string): Plugin {
@@ -16,7 +17,8 @@ export function sitePages(site?: string, adsenseId?: string): Plugin {
     const body = `<main class="toli-content-page mx-auto max-w-3xl px-6 py-12">
       ${trail}
       <h1 class="my-5 text-4xl font-bold">${escapeHtml(heading)}</h1>
-      <p class="mb-5">${escapeHtml(description)}</p>
+      <p class="mb-5">${escapeHtml(infoPages[path ?? '']?.intro ?? description)}</p>
+      ${(infoPages[path ?? '']?.sections ?? []).map(s => `<h2 class="mt-6 text-2xl font-bold">${escapeHtml(s.h)}</h2>${s.p.map(t => `<p class="my-2">${escapeHtml(t)}</p>`).join('')}`).join('')}
       <nav aria-label="Workshop links" class="flex flex-wrap gap-4 underline">${links.map(([label, href]) => `<a href="${href}">${label}</a>`).join('')}</nav>
     </main>`;
     return html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`)

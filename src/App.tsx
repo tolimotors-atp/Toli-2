@@ -8,6 +8,8 @@ const Index = lazy(() => import('./pages/Index'));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsAndConditions = lazy(() => import("./pages/TermsAndConditions"));
 const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
+const InfoPage = lazy(() => import("./pages/InfoPage"));
+import { infoPages } from "@/lib/info-pages";
 import NotFound from "./pages/NotFound.tsx";
 import PageTransition from "@/components/motion/PageTransition";
 import ConsentBanner from "@/components/ads/ConsentBanner";
@@ -41,6 +43,7 @@ const App = () => (
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
             <Route path="/cookie-policy" element={<CookiePolicy />} />
+            {Object.keys(infoPages).map(p => <Route key={p} path={p} element={<InfoPage path={p} />} />)}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

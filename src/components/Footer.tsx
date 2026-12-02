@@ -54,6 +54,9 @@ const Footer = () => {
               </li>
             ))}
             <li><Link to="/enquire-now/" className="text-muted-foreground hover:text-primary">Request service</Link></li>
+            <li><Link to="/services/" className="text-muted-foreground hover:text-primary">Workshop services</Link></li>
+            <li><Link to="/guides/" className="text-muted-foreground hover:text-primary">Car care guides</Link></li>
+            <li><Link to="/faq/" className="text-muted-foreground hover:text-primary">FAQ</Link></li>
           </ul>
         </div>
 
